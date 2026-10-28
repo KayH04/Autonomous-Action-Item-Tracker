@@ -2,12 +2,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
 import com.opensymphony.xwork2.Action;
 
-
-
-public class login implements Action{
+public class Login implements Action{
 	
 	String username;
 	String password1;
@@ -16,13 +13,13 @@ public class login implements Action{
 	public String getUsername() {
 		return username;
 	}
-	public void setUsername() {
+	public void setUsername(String username) {
 		this.username = username;
 	}
 	public String getPassword1() {
 		return password1;
 	}
-	public void setPassword1() {
+	public void setPassword1(String password1) {
 		this.password1 = password1;
 	}
 	
