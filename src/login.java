@@ -9,6 +9,9 @@ public class Login implements Action{
 	String username;
 	String password1;
 	
+    public Login(){
+        System.out.println("hello");
+    }
 	
 	public String getUsername() {
 		return username;
