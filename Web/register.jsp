@@ -1,3 +1,5 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="s" uri="/struts-tags" %>
 <!DOCTYPE html>
 <html>
   <style>
@@ -15,19 +17,13 @@
 <div class="panel">
 <h3><center>Please Register</center></h3>
 
-<form action="register.html" method="post" align="center">
-  
-  <label for="email">Email:</label> <br>
-  <input type="text" id="email" name="email"> <br>
+<s:form action="register" method="post">
+	<s:textfield name="username" label="Username" />	
+	<s:textfield name="password1" label="Password" />
+	<s:textfield name="password2" label="Confirm Password" />
+ <s:submit value="Register"/>
+</s:form>
 
-  <label for="password">Password:</label><br>
-  <input type="password" id="password" name="password" required><br><br>
-
-  <label for="password2">Confirm Password:</label><br>
-  <input type="password" id="password2" name="password2" required><br><br>
-
-  <br><input type="submit" value="Register">
-</form>
 </div>
 <script>
   function checkDetails(){
