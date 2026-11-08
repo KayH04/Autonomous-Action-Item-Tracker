@@ -22,15 +22,12 @@
    <div class="panel">
    <h3><center>Please Login</center></h3>
    
-   <form id="loginForm" action="login.html" method="post" align="center">
-     <label for="username">Username:</label><br>
-     <input type="text" id="username" name="username" required><br><br>
-     
-     <label for="password">Password:</label><br>
-     <input type="password" id="password" name="password" required><br><br>
-   
-     <br><input type="submit" value="Login" onsubmit="return checkLogin()">
-   </form>
+   <s:form action="login">
+	<s:textfield name="username" label="Username" />
+	<s:password name="password1" label="Password" />
+<s:submit value="Login"/>
+</s:form>
+  
    </div>
    <p align="center">
      Don't have an account?
