@@ -1,6 +1,3 @@
-<%@ page contentType="text/html; charset=UTF-8" %>
-<%@ taglib prefix="s" uri="/struts-tags" %>
-<!DOCTYPE html>
 <html>
   <style>
      .panel {
@@ -17,12 +14,18 @@
 <div class="panel">
 <h3><center>Please Register</center></h3>
 
-<s:form action="register" method="post">
-	<s:textfield name="username" label="Username" />	
-	<s:textfield name="password1" label="Password" />
-	<s:textfield name="password2" label="Confirm Password" />
- <s:submit value="Register"/>
-</s:form>
+<form action="register.jsp" method="get">
+  <label>Username</label>
+  <input type="text" name="username" required>
+
+  <label>Password</label>
+  <input type="password" name="password" required>
+
+  <label>Re-Enter Password</label>
+  <input type="password2" name="password2" required>
+
+  <button type="submit">Register</button>
+</form>
 
 </div>
 <script>
@@ -43,6 +46,6 @@
 
 <p align="center">
   Already have an account?
-  <a href="login.html">Login</a>
+  <a href="login.jsp">Login</a>
 </p>
 </html>
