@@ -22,16 +22,20 @@
    <div class="panel">
    <h3><center>Please Login</center></h3>
    
-   <s:form action="login">
-	<s:textfield name="username" label="Username" />
-	<s:password name="password1" label="Password" />
-<s:submit value="Login"/>
-</s:form>
+  <form action="login.jsp" method="get">
+    <label>Username</label>
+    <input type="text" name="username" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
   
    </div>
    <p align="center">
      Don't have an account?
-     <a href="register.html">Register</a>
+     <a href="register.jsp">Register</a>
    </p>
    
    <script>
@@ -41,7 +45,7 @@
    
    
          if(username == "admin" && password == "1234"){
-           window.location = "welcome.html";
+           window.location = "home.jsp";
            return false;
          }else {
            print("Invalid username or password");
