@@ -3,53 +3,42 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-//import org.springframework.stereotype.Indexed;
 
-//@Entity
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
 public class Login{
 
-	//@Id
-	//@GeneratedValue (strategy = GenerationType.IDENTITY)
-	//private long id;
-	String username;
-	String password1;
+	@PostMapping("/login")
+	public String login(
+	@RequestParam("username") String username,
+	@RequestParam("password") String password){
 	
-    public Login(){
-        System.out.println("hello");
-    }
-	
-	public String getUsername() {
-		return username;
-	}
-	public void setUsername(String username) {
-		this.username = username;
-	}
-	public String getPassword1() {
-		return password1;
-	}
-	public void setPassword1(String password1) {
-		this.password1 = password1;
-	}
-	
-	public String execute() throws Exception{
 		
-		Class.forName("com.mysql.cj.jdbc.Driver");
-		try(Connection conn = DriverManager.getConnection(
-				"jdbc:mysql://localhost:3306/AIT",
-				"root", "rootroot1")){
-		String sql = "SELECT * FROM users WHERE username =? AND password =?";
+		try (Connection conn = DriverManager.getConnection(
+			"jdbc:mysql://localhost:3306/AIT",
+			"root",
+			"rootroot1")){
+			 String sql = "SELECT * FROM users WHERE username =? AND password_hash =?";
 		
 		PreparedStatement ps = conn.prepareStatement(sql);
 		ps.setString(1,  username);
-		ps.setString(2,  password1);
+		ps.setString(2,  password);
 		
-		ResultSet rs = ps.executeQuery();
-				
-			if(rs.next()) {
-				return "SUCCESS";
-			}else {
-				return "FAILURE";
+		try(ResultSet rs = ps.executeQuery()){
+		if (rs.next()) {
+			return "redirect:/home.html";
+				}
+	
+			}
+									
+		} catch (Exception e){
+			e.printStackTrace();
+			return "redirect:/login.html";
 		}
-	  }
+		return "redirect:/login.html";
 	}
-}
+}	
