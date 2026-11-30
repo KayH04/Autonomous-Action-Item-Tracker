@@ -32,7 +32,7 @@ public class Registration {
 					}
 									
 		}
-		return "redirect:/login.html";
+		return "redirect:/login-new.html";
 	}	
 }
 
