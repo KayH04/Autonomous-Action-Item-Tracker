@@ -1,21 +1,17 @@
 <html>
-  <style>
-     .panel {
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      padding: 20px;              
-      background-color:  #285ba9;
-      color: #0000;
-      font-family: Arial, sans-serif;
-    }
-  </style>
-<h1 align="center">Action Item Tracker</h1>
+  <head>
+    <link rel="stylesheet" href="/css/style.css"> 
+  </head>
+  <body>
 
-<div class="panel">
-<h3><center>Please Register</center></h3>
-
+<div class="form-container">
+  <div class="form-header">
+    <h3><center>Please Register</center></h3>
+  </div>
 
 <form action="/register" method="post">
+
+  <div class="input-container">
 
   <label>Username</label>
   <input type="text" name="username" required>
@@ -23,10 +19,16 @@
   <label>Password</label>
   <input type="password" name="password" required>
 
-  <button type="submit">Register</button>
+  </div>
+
+  <button class="submit" type="submit">Register</button>
 
 </form>
 
+<p align="center">
+  Already have an account?
+  <a href="login.html">Login</a>
+</p>
 
 </div>
 <script>
@@ -35,7 +37,7 @@
       var password = document.getElementById("password").value;
       var password2 = document.getElementById("password2").value;
 
-  if(!password.isEqual(password2)){
+  if(password !== password2){
     print("ERROR! Your passwords do not match please try again.");
     return false;
   }else{
@@ -45,8 +47,4 @@
 }
 </script>
 
-<p align="center">
-  Already have an account?
-  <a href="login.html">Login</a>
-</p>
 </html>
