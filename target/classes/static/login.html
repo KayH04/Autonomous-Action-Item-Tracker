@@ -1,43 +1,32 @@
 <html>
-    <head>
-    <style>
-        .panel {
-         border: 1px solid #285ba9;
-         border-radius: 8px;
-         padding: 20px;              
-         background-color: #285ba9;
-         color: #000000;
-         font-family: Arial, sans-serif;
-       }
-       .body{
-        font-family: Arial, sans-serif;
-        color: #000000;
-       }
-     </style>
-     </head>
-
+  <link rel="stylesheet" href="/css/style.css"> 
+</head>
 <body>
-   <h1 align="center">Action Item Tracker</h1>
-   
-   <div class="panel">
+
+<div class="form-container">
+<div class="form-header">
    <h3><center>Please Login</center></h3>
-   
+   </div>
+
+
   <form action="/login" method="post">
+    <div class="input-container">
     <label>Username</label>
     <input type="text" name="username" required>
 
     <label>Password</label>
     <input type="password" name="password" required>
 
-    <button type="submit">Login</button>
+    </div>
+    <button class="submit" type="submit">Login</button>
   </form>
   
-   </div>
    <p align="center">
      Don't have an account?
      <a href="register.html">Register</a>
    </p>
    
+  </div>
    <script>
      function checkLogin(){
          var username = document.getElementById("username").value;
